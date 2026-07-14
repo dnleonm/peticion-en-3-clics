@@ -6,6 +6,7 @@ const db = require("./config/db");
 
 const causasRoutes = require("./routes/causas.routes");
 const apoyosRoutes = require("./routes/apoyos.routes");
+const pdfRoutes = require("./routes/pdf.routes");
 
 const app = express();
 
@@ -18,15 +19,15 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Archivos estáticos
 app.use(express.static(path.join(__dirname, "public")));
 
 // ===============================
-// Rutas de la API
+// Rutas API
 // ===============================
 
 app.use("/api/causas", causasRoutes);
 app.use("/api/apoyos", apoyosRoutes);
+app.use("/api/pdf", pdfRoutes);
 
 // ===============================
 // Ruta principal
