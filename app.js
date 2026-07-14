@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 require("dotenv").config();
 
 const db = require("./config/db");
@@ -17,6 +18,9 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Archivos estáticos
+app.use(express.static(path.join(__dirname, "public")));
+
 // ===============================
 // Rutas de la API
 // ===============================
@@ -29,11 +33,7 @@ app.use("/api/apoyos", apoyosRoutes);
 // ===============================
 
 app.get("/", (req, res) => {
-  res.json({
-    proyecto: process.env.APP_NAME || "Petición en 3 Clics",
-    version: "0.1.0",
-    estado: "Servidor funcionando correctamente"
-  });
+  res.sendFile(path.join(__dirname, "views", "index.html"));
 });
 
 // ===============================
